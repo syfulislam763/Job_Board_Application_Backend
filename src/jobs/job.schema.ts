@@ -12,13 +12,13 @@ export class Job {
   location: string;
 
   @Prop({ required: true })
-  type: string; // e.g. "Full-time", "Part-time", "Contract", "Remote"
+  type: string; 
 
   @Prop({ required: true })
-  salary: string; // e.g. "$80,000 - $100,000"
+  salary: string; 
 
   @Prop({ required: true })
-  category: string; // e.g. "Engineering", "Design", "Marketing"
+  category: string; 
 
   @Prop({ required: true })
   description: string;
@@ -36,18 +36,14 @@ export class Job {
   })
   status: string;
 
-  // Which company this job belongs to
   @Prop({ type: Types.ObjectId, ref: 'Company', required: true })
   company: Types.ObjectId;
 
-  // Who created this job (the logged-in user)
   @Prop({ type: Types.ObjectId, ref: 'User', required: true })
   createdBy: Types.ObjectId;
 }
 
 export const JobSchema = SchemaFactory.createForClass(Job);
 
-// Add text index for search on title and description fields
 JobSchema.index({ title: 'text', description: 'text' });
-// Add index on location for fast filtering
 JobSchema.index({ location: 1 });

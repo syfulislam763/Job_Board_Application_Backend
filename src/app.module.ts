@@ -7,15 +7,12 @@ import { JobsModule } from './jobs/jobs.module';
 import { mongooseConfig } from './config/database.config';
 import { AppController } from './app.controller';
 
-// We need @nestjs/config — add it to dependencies if missing
-// npm install @nestjs/config
 
 @Module({
   imports: [
-    // Load .env file automatically
+    
     ConfigModule.forRoot({ isGlobal: true }),
 
-    // Connect to MongoDB
     MongooseModule.forRootAsync({useFactory: mongooseConfig}),
 
     AuthModule,

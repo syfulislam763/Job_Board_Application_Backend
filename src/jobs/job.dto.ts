@@ -127,7 +127,6 @@ export class UpdateJobDto {
   status?: string;
 }
 
-// Query params for GET /jobs
 export class JobQueryDto {
   @ApiPropertyOptional({
     example: 'backend engineer',

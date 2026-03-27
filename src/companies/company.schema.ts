@@ -15,19 +15,19 @@ export class Company {
   location: string;
 
   @Prop({ required: true })
-  size: string; // e.g. "1-10", "11-50", "51-200"
+  size: string; 
 
   @Prop({ required: true })
-  founded: string; // e.g. "2015"
+  founded: string;
 
   @Prop({ required: true })
   website: string;
 
   @Prop({ required: true, maxlength: 2 })
-  initial: string; // e.g. "AC" for "Acme Corp" — used as avatar fallback
+  initial: string; 
 
   @Prop({ required: true })
-  color: string; // hex color e.g. "#6366f1"
+  color: string; 
 
   @Prop({ required: true })
   description: string;
@@ -41,7 +41,6 @@ export class Company {
   @Prop({ type: [String], default: [] })
   perks: string[];
 
-  // The user who created this company — stored as ObjectId reference
   @Prop({ type: Types.ObjectId, ref: 'User', required: true, unique:true })
   createdBy: Types.ObjectId;
 }

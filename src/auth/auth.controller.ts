@@ -30,7 +30,7 @@ export class AuthController {
   }
 
   @Post('login')
-  @HttpCode(HttpStatus.OK) // POST normally returns 201, but login should return 200
+  @HttpCode(HttpStatus.OK) 
   @ApiOperation({
     summary: 'Login to existing account',
     description: 'Returns a JWT token on success.',

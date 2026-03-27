@@ -61,7 +61,7 @@ export class CompaniesService {
     this.checkOwnership(company, userId);
 
     return this.companyModel
-      .findByIdAndUpdate(id, dto, { new: true }) // new: true returns the updated doc
+      .findByIdAndUpdate(id, dto, { new: true })
       .exec();
   }
 
@@ -74,7 +74,7 @@ export class CompaniesService {
     return { message: 'Company deleted successfully' };
   }
 
-  // ── Helpers ──────────────────────────────────────────────────────────────
+  //Helpers
 
   private validateObjectId(id: string) {
     if (!Types.ObjectId.isValid(id)) {

@@ -25,7 +25,7 @@ import { CurrentUser } from '../common/decorators/current-user.decorator';
 export class CompaniesController {
   constructor(private readonly companiesService: CompaniesService) {}
 
-  // ── PUBLIC ───────────────────────────────────────────────────────────────
+  //PUBLIC
 
   @Get()
   @ApiOperation({ summary: 'Get all companies (public)' })
@@ -34,6 +34,7 @@ export class CompaniesController {
     return this.companiesService.findAll();
   }
 
+  //PROTECTED
   @Get('/me')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth('JWT-auth')
@@ -44,7 +45,7 @@ export class CompaniesController {
     return this.companiesService.findOnlyUserCompany(user._id);
   }
 
-
+  //PUBLIC
   @Get(':id')
   @ApiOperation({ summary: 'Get a single company by ID (public)' })
   @ApiParam({ name: 'id', description: 'MongoDB ObjectId of the company' })
@@ -54,7 +55,7 @@ export class CompaniesController {
     return this.companiesService.findOne(id);
   }
 
-  // ── PROTECTED (requires JWT token) ──────────────────────────────────────
+  //PROTECTED
   
   @Post()
   @UseGuards(JwtAuthGuard)

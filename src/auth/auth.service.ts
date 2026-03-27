@@ -24,7 +24,7 @@ export class AuthService {
       throw new ConflictException('An account with this email already exists');
     }
 
-    // Hash password with bcrypt (10 salt rounds is a good default)
+    // Hash password
     const hashedPassword = await bcrypt.hash(dto.password, 10);
 
     const user = await this.userModel.create({
@@ -32,14 +32,12 @@ export class AuthService {
       password: hashedPassword,
     });
 
-    // Return token immediately so user is logged in after signup
     return this.buildTokenResponse(user);
   }
 
   async login(dto: LoginDto) {
     const user = await this.userModel.findOne({ email: dto.email });
 
-    // Use a generic message — don't reveal which part is wrong (security best practice)
     if (!user) {
       throw new UnauthorizedException('Invalid email or password');
     }

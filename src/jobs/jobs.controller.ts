@@ -27,7 +27,7 @@ import { CurrentUser } from '../common/decorators/current-user.decorator';
 export class JobsController {
   constructor(private readonly jobsService: JobsService) {}
 
-  // ── PUBLIC ───────────────────────────────────────────────────────────────
+  //PUBLIC
 
   @Get()
   @ApiOperation({
@@ -86,7 +86,7 @@ export class JobsController {
     return this.jobsService.findByCompany(companyId);
   }
 
-  // ── PROTECTED ────────────────────────────────────────────────────────────
+  //PROTECTED 
 
   @Post()
   @UseGuards(JwtAuthGuard)

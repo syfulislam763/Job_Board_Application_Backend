@@ -8,7 +8,7 @@ import { CompaniesModule } from '../companies/companies.module';
 @Module({
   imports: [
     MongooseModule.forFeature([{ name: Job.name, schema: JobSchema }]),
-    CompaniesModule, // needed so we can inject CompaniesService
+    CompaniesModule, 
   ],
   controllers: [JobsController],
   providers: [JobsService],

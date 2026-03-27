@@ -6,22 +6,19 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Global prefix for all routes
   app.setGlobalPrefix('api');
 
-  // Enable CORS so a frontend can talk to this backend
   app.enableCors();
 
-  // Global validation pipe — automatically validates all incoming DTOs
+  
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true,        // strips unknown fields
+      whitelist: true,      
       forbidNonWhitelisted: false,
-      transform: true,        // auto-transform types (e.g. string -> number)
+      transform: true,       
     }),
   );
 
-  // ── Swagger Setup ────────────────────────────────────────────────────────
   const config = new DocumentBuilder()
     .setTitle('Job Board API')
     .setDescription(
@@ -35,7 +32,7 @@ async function bootstrap() {
         bearerFormat: 'JWT',
         description: 'Enter your JWT token here',
       },
-      'JWT-auth', // This name is referenced in controllers with @ApiBearerAuth('JWT-auth')
+      'JWT-auth', 
     )
     .addTag('Auth', 'Signup and login endpoints')
     .addTag('Companies', 'Company profile management')
@@ -45,11 +42,10 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document, {
     swaggerOptions: {
-      persistAuthorization: true, // keeps token across page refreshes
+      persistAuthorization: true, 
     },
   });
-  // ────────────────────────────────────────────────────────────────────────
-
+ 
   const port = process.env.PORT || 3000;
   await app.listen(port);
 

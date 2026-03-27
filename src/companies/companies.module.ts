@@ -10,6 +10,6 @@ import { Company, CompanySchema } from './company.schema';
   ],
   controllers: [CompaniesController],
   providers: [CompaniesService],
-  exports: [CompaniesService], // export so JobsModule can use it
+  exports: [CompaniesService], 
 })
 export class CompaniesModule {}

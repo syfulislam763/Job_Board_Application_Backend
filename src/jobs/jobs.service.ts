@@ -18,7 +18,6 @@ export class JobsService {
   ) {}
 
   async create(dto: CreateJobDto, userId: string): Promise<JobDocument> {
-    // Make sure the company exists before linking the job to it
     await this.companiesService.findOne(dto.companyId);
 
     const { companyId, ...rest } = dto;
@@ -41,32 +40,25 @@ export class JobsService {
       limit = 10,
     } = query;
 
-    // Clamp limit to max 50 so nobody requests 10,000 records
     const safeLimit = Math.min(limit, 50);
     const skip = (page - 1) * safeLimit;
 
-    // Build the filter object dynamically
     const filter: Record<string, any> = {};
 
-    // Default to only returning active jobs unless caller asks for another status
     filter.status = status || 'active';
 
-    // Case-insensitive partial match on location
     if (location) {
       filter.location = { $regex: location, $options: 'i' };
     }
 
-    // Exact category match (case-insensitive)
     if (category) {
       filter.category = { $regex: `^${category}$`, $options: 'i' };
     }
 
-    // Exact type match (case-insensitive)
     if (type) {
       filter.type = { $regex: `^${type}$`, $options: 'i' };
     }
 
-    // Full-text search on title + description (uses the text index we created in the schema)
     if (search) {
       filter.$text = { $search: search };
     }
@@ -74,7 +66,7 @@ export class JobsService {
     const [jobs, total] = await Promise.all([
       this.jobModel
         .find(filter)
-        .populate('company') // replace company ObjectId with the full company document
+        .populate('company') 
         .sort(search ? { score: { $meta: 'textScore' } } : { createdAt: -1 })
         .skip(skip)
         .limit(safeLimit)
@@ -97,7 +89,7 @@ export class JobsService {
     this.validateObjectId(id);
     const job = await this.jobModel
       .findById(id)
-      .populate('company') // include full company data
+      .populate('company') 
       .exec();
 
     if (!job) {
@@ -108,7 +100,7 @@ export class JobsService {
 
   async findByCompany(companyId: string) {
     this.validateObjectId(companyId);
-    // Verify company exists first
+
     await this.companiesService.findOne(companyId);
 
     return this.jobModel
@@ -141,7 +133,7 @@ export class JobsService {
     return { message: 'Job deleted successfully' };
   }
 
-  // ── Helpers ──────────────────────────────────────────────────────────────
+  //Helpers
 
   private validateObjectId(id: string) {
     if (!Types.ObjectId.isValid(id)) {
