@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { CompaniesModule } from './companies/companies.module';
 import { JobsModule } from './jobs/jobs.module';
 import { mongooseConfig } from './config/database.config';
+import { AppController } from './app.controller';
 
 // We need @nestjs/config — add it to dependencies if missing
 // npm install @nestjs/config
@@ -21,5 +22,6 @@ import { mongooseConfig } from './config/database.config';
     CompaniesModule,
     JobsModule,
   ],
+  controllers: [AppController],
 })
 export class AppModule {}
